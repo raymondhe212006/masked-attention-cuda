@@ -4,7 +4,7 @@ Times both cross-attentions of a MaskFormer-style decoder layer, which share one
   queries <- points   few rows, very long keys
   points <- queries   many rows, short keys, transposed (non-contiguous) mask
 
-    python benchmarks/bench.py [--queries 1536] [--points 65536] [--head-dim 4] [--dtypes fp16,fp32]
+    python benchmarks/bench.py [--queries 1536] [--points 65536] [--head-dim 8] [--dtypes fp16,fp32]
 """
 
 import argparse
@@ -65,7 +65,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--batch", type=int, default=1)
     ap.add_argument("--heads", type=int, default=16)
-    ap.add_argument("--head-dim", type=int, default=4)
+    ap.add_argument("--head-dim", type=int, default=8)
     ap.add_argument("--queries", type=int, default=1536)
     ap.add_argument("--points", type=int, default=65536)
     ap.add_argument("--density", type=float, default=0.25, help="fraction of the mask that is True")
