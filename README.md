@@ -42,7 +42,7 @@ Attention probabilities are recomputed from the saved log-sum-exp, and the forwa
 
 ## Usage
 
-Needs PyTorch with CUDA, `nvcc` and `ninja`. The extension compiles on first use.
+Needs PyTorch with CUDA (2.3+ for the benchmark), `nvcc` and `ninja`. The extension compiles on first use.
 
 ```python
 from masked_attention import masked_attention
